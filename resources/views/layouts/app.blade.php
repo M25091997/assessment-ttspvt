@@ -14,6 +14,15 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+        <!-- Toastr CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"/>
+
+<!-- jQuery (required) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<!-- Toastr JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     </head>
 
     <body class="font-sans antialiased">
@@ -30,18 +39,18 @@
             @endisset
 
             {{-- Success --}}
-            @if (session('success'))
+            {{-- @if (session('success'))
                 <div class="mb-4 rounded-md bg-green-100 px-4 py-3 text-sm text-green-700 border border-green-300">
                     {{ session('success') }}
                 </div>
-            @endif
+            @endif --}}
 
             {{-- Error --}}
-            @if (session('error'))
+            {{-- @if (session('error'))
                 <div class="mb-4 rounded-md bg-red-100 px-4 py-3 text-sm text-red-700 border border-red-300">
                     {{ session('error') }}
                 </div>
-            @endif
+            @endif --}}
 
 
             <!-- Page Content -->
@@ -50,5 +59,22 @@
             </main>
         </div>
     </body>
+    <script>
+    @if(session('success'))
+        toastr.success("{{ session('success') }}");
+    @endif
+
+    @if(session('error'))
+        toastr.error("{{ session('error') }}");
+    @endif
+
+    @if(session('info'))
+        toastr.info("{{ session('info') }}");
+    @endif
+
+    @if(session('warning'))
+        toastr.warning("{{ session('warning') }}");
+    @endif
+</script>
 
 </html>

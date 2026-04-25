@@ -50,7 +50,7 @@
                                 </thead>
                                 <tbody>
 
-                                    @forelse (App\Models\Employee::where('role', '!=', 'superadmin')->cursor() as $user)
+                                    @forelse (App\Models\Employee::cursor() as $user)
                                         <tr class="bg-neutral-primary border-b border-default">
                                             <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
                                                 {{ $loop->iteration }}
